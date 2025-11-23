@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Advice: Third Party vs. Ex</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --dark-color: #2d3436;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .main-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-header h1 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .advice-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .advice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .red-flag {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: rgba(231, 76, 60, 0.1);
+            border-radius: 5px;
+        }
+        
+        .choice-btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border: 2px solid var(--primary-color);
+            background-color: white;
+            color: var(--primary-color);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .choice-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .choice-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .explanation {
+            background-color: rgba(78, 205, 196, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .homepage-section {
+            padding: 4rem 0;
+            margin-top: 3rem;
+        }
+        
+        .homepage-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .homepage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .homepage-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+        
+        .homepage-card:hover .homepage-img {
+            filter: hue-rotate(90deg) saturate(1.5);
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+        
+        .homepage-content {
+            padding: 1.5rem;
+        }
+        
+        .voice-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        .voice-btn.speaking {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            min-height: 400px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .parallax-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 107, 107, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .tab-content {
+            padding: 2rem 0;
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--dark-color);
+            font-weight: 600;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            padding: 1rem 1.5rem;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            background: none;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        .product-showcase {
+            position: relative;
+            height: 500px;
+            perspective: 1000px;
+            margin: 2rem 0;
+        }
+        
+        .product-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .product-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .product-front {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .product-back {
+            background: white;
+            transform: rotateY(180deg);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .message.bot {
+            background: #f1f1f1;
+            align-self: flex-start;
+        }
+        
+        .message.user {
+            background: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            margin-right: 0.5rem;
+        }
+        
+        .chat-input button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .whiteboard {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .whiteboard-tools {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .tool-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .canvas {
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+        
+        .audio-visualizer {
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 15px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .bar {
+            width: 20px;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            animation: dance 1s infinite alternate;
+        }
+        
+        @keyframes dance {
+            from { height: 20px; }
+            to { height: 200px; }
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1rem;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .filter-container {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .filter-group {
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group h5 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .filter-option {
+            padding: 0.25rem 0.75rem;
+            background: #f1f1f1;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-option:hover, .filter-option.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .quick-view-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quick-view-content {
+            background: white;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80%;
+            overflow: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+        
+        .footer h5 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-to-top:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles-container" id="particles"></div>
+    
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <h1>Love Advice: Third Party vs. Ex</h1>
+            <p class="lead">Interactive Relationship Guidance with Voice Assistance</p>
+            <button class="btn btn-light mt-3" id="mainVoiceBtn">
+                <i class="fas fa-volume-up me-2"></i> Listen to Introduction
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="container my-5">
+        <!-- Advice Cards Section -->
+        <section id="adviceSection">
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <!-- Advice Card 1 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Nabisto kong may iba nayan.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Nabisto kong may iba nayan. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. More than friends pa ba?</button>
+                            <button class="choice-btn" data-answer="b">b. Hindi na!</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Dahil my iba na sya hanap ka na ng iba.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 2 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Marami syang boyfriend kasi ex may third party.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Marami syang boyfriend kasi ex may third party. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Mapaaway ka nyan.</button>
+                            <button class="choice-btn" data-answer="b">b. Let go mo mga yun.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Damihin mo mga jowa mo. Basta single safe walang sabit.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 3 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Ayaw nya na kasi may iba yan at sila na.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Ayaw nya na kasi may iba yan at sila na. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Di makamove on sa sakit.</button>
+                            <button class="choice-btn" data-answer="b">b. Move on walang sakit.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Bahala sila mag-away ng kabit nya. Sya nagtapos break ko sya. Break sya kahit kanino. May mas better pa naman kay ex. At sila yun. Yung mga jowas ko.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 4 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Kinausap ka ni ex mo at mahal ka pa rin nya. Kahit may iba na sya.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Kinausap ka ni ex mo at mahal ka pa rin nya. Kahit may iba na sya. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Wag patayin feelings ni ex.</button>
+                            <button class="choice-btn" data-answer="b">b. Patayin na feelings ni ex.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Magdusa sya kapag sya nag-isnob nya damihin ko na jowas ko. Sya tanga hindi ko sya mahal magselos sya.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 5 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Iniistalk pa rin kahit may iba.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Iniistalk pa rin kahit may iba. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Kawawa ka hanggang dulo niyan.</button>
+                            <button class="choice-btn" data-answer="b">b. May iba nayan. Huwag mong sayangin buhay mo diyan.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kapag may iba na. Move on hanap tayo marami. Para kapag si ex bumalik sya na tanga hanggang dulo.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 6 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Gusto ayusin kahit may iba na.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Gusto ayusin kahit may iba na. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Ayusin pero nakipag-away kay third party.</button>
+                            <button class="choice-btn" data-answer="b">b. Wag ayusin hanap agad iba.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kung wala kang mapapala sa may sabit. Iwan mo na. Kasi kapag nakipagbreak si third party ng ex mo. Dadami ex mo. Hanap ka iba palit mo nayan. At damihin mo jowas mo para single at safe.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 7 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Nakipagbreak sya kaya sya naghanap ng iba.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Nakipagbreak sya kaya sya naghanap ng iba. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Lapitan mo na.</button>
+                            <button class="choice-btn" data-answer="b">b. Hayaan mo nalang.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Sya bumalik ako makikipagbreak.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 8 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Ayaw makipagbreak kahit gusto nya yun.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Ayaw makipagbreak kahit gusto nya yun. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Gusto nya makipagbalikan kahit ayaw nya.</button>
+                            <button class="choice-btn" data-answer="b">b. Gawin mo syang tanga habambuhay.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Tanggapin nya break. Kapag ayaw nya hanap sya iba. Damihin natin jowas natin.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 9 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Break na nga babalikan mo pa.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Break na nga babalikan mo pa. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Aasa ako na mag-istay pa sya.</button>
+                            <button class="choice-btn" data-answer="b">b. Hindi na aasa yan move on na.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kapag ayaw iwan. Damihin mo na mga jowas mo. Kasi lahat sila akin.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 10 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Napagod pero gusto pa niya?">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Napagod pero gusto pa niya? ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. May iba nayan.</button>
+                            <button class="choice-btn" data-answer="b">b. Wag kang mapagod damihin mo na.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Pagod si ex damihin mo na mga kabit mo.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 11 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Naghintay sa iba.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Naghintay sa iba. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Bisto tanga ka na.</button>
+                            <button class="choice-btn" data-answer="b">b. Huli ka na move on.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kapag sila na magselos sya. Marami nakong mga jowas kaagad.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 12 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Naghanap ng iba.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Naghanap ng iba. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Hindi aalis.</button>
+                            <button class="choice-btn" data-answer="b">b. Aalis.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. May sabit edi mahal ko sila si ex na may third party wasak na siya.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 13 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Naghabol kahit kayo pa.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Naghabol kahit kayo pa. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Tapos na yun e.</button>
+                            <button class="choice-btn" data-answer="b">b. Ayoko na.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kapag naghabol sya sayo na may third party. Iwan mo nayan maling tao yan.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 14 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Bisto ka na nagmamaang-maanggan ka pa.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Bisto ka na nagmamaang-maanggan ka pa. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Hindi magloloko yan.</button>
+                            <button class="choice-btn" data-answer="b">b. Magloloko yan.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Makipagbreak ka na dyan. Kung may iba na sila. Damihin mo na jowa mo.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 15 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Kinalimutan ka na nga e.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Kinalimutan ka na nga e. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Wag mo kalimutan yan.</button>
+                            <button class="choice-btn" data-answer="b">b. Kalimutan mo na yan.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kapag may iba nayan. Kalimutan mo yan bahala sila mag-away. Damihin mo jowas mo.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 16 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Taken na pala e.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Taken na pala e. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Hintayin sila magbreak.</button>
+                            <button class="choice-btn" data-answer="b">b. Hanap ka na ng iba.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kapag ayaw nya na marami ka na jowa.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 17 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Wala ng kayo.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Wala ng kayo. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Ilang beses na break.</button>
+                            <button class="choice-btn" data-answer="b">b. Dadamihin ex nya.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Hindi mahal puso. Marami kabit utak.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 18 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Paulit-ulit nalang ganito.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Paulit-ulit nalang ganito. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Ayaw damihin jowas.</button>
+                            <button class="choice-btn" data-answer="b">b. Damihin mo na jowas mo.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Para sya tanga. Sya nakipagbreak ayaw ko na. Marami nakong jowas. Itapon si ex kung ayaw nya sa 1 is to 1.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 19 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Gusto pero ayaw niya.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Gusto pero ayaw niya. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Gusto si tanga.</button>
+                            <button class="choice-btn" data-answer="b">b. Ayawan na.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Wag mo na ipagsiksikan sarili mo kay ex. Mahal ka iba. Marami yun ang tama.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 20 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Sayang sila na e.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Sayang sila na e. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Huwag maghanap kasi si ex pa rin.</button>
+                            <button class="choice-btn" data-answer="b">b. Hanap ng iba.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kung naging kayo in first place. Hanapin mo sarili mo sa iba para di ka talo.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 21 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="May gusto si third party sa ex mo.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">May gusto si third party sa ex mo. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Huwag nakawan si ex.</button>
+                            <button class="choice-btn" data-answer="b">b. Agawan nya ex ko kung gusto nya.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kapag desisyon ni ex sumabit sa iba. Magpapasabit narin ako sa kabila para si ex yung tanga hindi ako.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Advice Card 22 -->
+                    <div class="advice-card">
+                        <button class="voice-btn" data-text="Hulog na si ex mo kay rebound.">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <span class="red-flag">Hulog na si ex mo kay rebound. ~ red flag</span>
+                        <div class="choices">
+                            <button class="choice-btn" data-answer="b">a. Walang kayo akin yan e.</button>
+                            <button class="choice-btn" data-answer="b">b. Kayo na pala edi goodbye.</button>
+                        </div>
+                        <div class="explanation" data-choice="b">
+                            <p>b. Kapag sya hulog sa iba. Hulog ako sa iba at si ex tapos na.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Homepage Designs Section -->
+        <section class="homepage-section">
+            <h2 class="text-center mb-5">Interactive Homepage Designs</h2>
+            
+            <!-- Homepage 1: Interactive Digital Artist Portfolio -->
+            <div class="homepage-card">
+                <img src="https://picsum.photos/seed/artistportfolio/800/400.jpg" alt="Digital Artist Portfolio" class="homepage-img">
+                <div class="homepage-content">
+                    <h3>1. Interactive Digital Artist Portfolio</h3>
+                    <p>Explore relationship advice through visual artistry. Each piece represents a different stage of dealing with ex-partners and third parties.</p>
+                    <button class="btn btn-primary voice-btn" data-text="Interactive Digital Artist Portfolio. Explore relationship advice through visual artistry. Each piece represents a different stage of dealing with ex-partners and third parties.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Homepage 2: SaaS Product Landing Page with Live Demo -->
+            <div class="homepage-card">
+                <img src="https://picsum.photos/seed/saasproduct/800/400.jpg" alt="SaaS Product" class="homepage-img">
+                <div class="homepage-content">
+                    <h3>2. SaaS Product Landing Page with Live Demo</h3>
+                    <p>Try our relationship advice software that helps you navigate complex situations with ex-partners and third parties. Get personalized recommendations based on your situation.</p>
+                    <button class="btn btn-primary voice-btn" data-text="SaaS Product Landing Page with Live Demo. Try our relationship advice software that helps you navigate complex situations with ex-partners and third parties. Get personalized recommendations based on your situation.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Homepage 3: Parallax Scrolling "Storytelling" Homepage -->
+            <div class="parallax" style="background-image: url('https://picsum.photos/seed/parallaxstory/1600/900.jpg');">
+                <div class="parallax-content">
+                    <h3>3. Parallax Scrolling "Storytelling" Homepage</h3>
+                    <p>Follow the journey of moving on from a relationship with third parties involved. Experience the story through immersive scrolling effects.</p>
+                    <button class="btn btn-light voice-btn" data-text="Parallax Scrolling Storytelling Homepage. Follow the journey of moving on from a relationship with third parties involved. Experience the story through immersive scrolling effects.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Homepage 4: Data-Driven News Dashboard -->
+            <div class="homepage-card">
+                <img src="https://picsum.photos/seed/datadashboard/800/400.jpg" alt="Data Dashboard" class="homepage-img">
+                <div class="homepage-content">
+                    <h3>4. Data-Driven News Dashboard</h3>
+                    <p>Analyze relationship patterns and trends with our interactive dashboard. See statistics about third party situations and successful recovery strategies.</p>
+                    <button class="btn btn-primary voice-btn" data-text="Data-Driven News Dashboard. Analyze relationship patterns and trends with our interactive dashboard. See statistics about third party situations and successful recovery strategies.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Homepage 5: 3D Product Showcase -->
+            <div class="homepage-card">
+                <img src="https://picsum.photos/seed/3dproduct/800/400.jpg" alt="3D Product" class="homepage-img">
+                <div class="homepage-content">
+                    <h3>5. 3D Product Showcase</h3>
+                    <p>Explore our relationship advice books and resources in 3D. Rotate and examine products that help you deal with ex-partners and third party situations.</p>
+                    <button class="btn btn-primary voice-btn" data-text="3D Product Showcase. Explore our relationship advice books and resources in 3D. Rotate and examine products that help you deal with ex-partners and third party situations.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Homepage 6: WebGL Particle System Background -->
+            <div class="homepage-card">
+                <img src="https://picsum.photos/seed/webglparticles/800/400.jpg" alt="WebGL Particles" class="homepage-img">
+                <div class="homepage-content">
+                    <h3>6. WebGL Particle System Background</h3>
+                    <p>Experience relationship advice in an immersive particle environment. Each particle represents a different aspect of dealing with ex-partners and third parties.</p>
+                    <button class="btn btn-primary voice-btn" data-text="WebGL Particle System Background. Experience relationship advice in an immersive particle environment. Each particle represents a different aspect of dealing with ex-partners and third parties.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Homepage 7: AI-Powered Chatbot Interface -->
+            <div class="homepage-card">
+                <img src="https://picsum.photos/seed/aichatbot/800/400.jpg" alt="AI Chatbot" class="homepage-img">
+                <div class="homepage-content">
+                    <h3>7. AI-Powered Chatbot Interface</h3>
+                    <p>Get personalized relationship advice from our AI chatbot. Discuss your situation with ex-partners and third parties to receive tailored guidance.</p>
+                    <button class="btn btn-primary voice-btn" data-text="AI-Powered Chatbot Interface. Get personalized relationship advice from our AI chatbot. Discuss your situation with ex-partners and third parties to receive tailored guidance.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Homepage 8: Collaborative Online Whiteboard -->
+            <div class="homepage-card">
+                <img src="https://picsum.photos/seed/onlinewhiteboard/800/400.jpg" alt="Online Whiteboard" class="homepage-img">
+                <div class="homepage-content">
+                    <h3>8. Collaborative Online Whiteboard</h3>
+                    <p>Visualize your relationship journey with our collaborative whiteboard. Map out your experiences with ex-partners and third parties to gain clarity.</p>
+                    <button class="btn btn-primary voice-btn" data-text="Collaborative Online Whiteboard. Visualize your relationship journey with our collaborative whiteboard. Map out your experiences with ex-partners and third parties to gain clarity.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Homepage 9: Immersive Audio-Visual Experience -->
+            <div class="homepage-card">
+                <img src="https://picsum.photos/seed/audiovisual/800/400.jpg" alt="Audio Visual" class="homepage-img">
+                <div class="homepage-content">
+                    <h3>9. Immersive Audio-Visual Experience</h3>
+                    <p>Engage all your senses with our audio-visual relationship advice experience. Listen to stories and see visualizations about dealing with ex-partners and third parties.</p>
+                    <button class="btn btn-primary voice-btn" data-text="Immersive Audio-Visual Experience. Engage all your senses with our audio-visual relationship advice experience. Listen to stories and see visualizations about dealing with ex-partners and third parties.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Homepage 10: E-commerce with Advanced Filtering and "Quick View" -->
+            <div class="homepage-card">
+                <img src="https://picsum.photos/seed/ecommerce/800/400.jpg" alt="E-commerce" class="homepage-img">
+                <div class="homepage-content">
+                    <h3>10. E-commerce with Advanced Filtering and "Quick View"</h3>
+                    <p>Browse our curated collection of relationship advice resources. Filter by specific situations like dealing with ex-partners and third parties. Quick view options for fast decisions.</p>
+                    <button class="btn btn-primary voice-btn" data-text="E-commerce with Advanced Filtering and Quick View. Browse our curated collection of relationship advice resources. Filter by specific situations like dealing with ex-partners and third parties. Quick view options for fast decisions.">
+                        <i class="fas fa-volume-up me-2"></i> Listen
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>About Love Advice</h5>
+                    <p>Providing guidance for navigating complex relationship situations involving ex-partners and third parties.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#adviceSection">Relationship Advice</a></li>
+                        <li><a href="#homepageSection">Interactive Features</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe to get the latest relationship advice and updates.</p>
+                    <form class="d-flex">
+                        <input type="email" class="form-control me-2" placeholder="Your email">
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p>&copy; 2023 Love Advice: Third Party vs. Ex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <script>
+        // Initialize particles background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random position
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const size = Math.random() * 10 + 5;
+                
+                particle.style.left = `${posX}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize voice synthesis
+        function initVoiceSynthesis() {
+            if ('speechSynthesis' in window) {
+                const voiceButtons = document.querySelectorAll('.voice-btn');
+                
+                voiceButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const text = this.getAttribute('data-text');
+                        if (text) {
+                            speak(text);
+                            this.classList.add('speaking');
+                            
+                            setTimeout(() => {
+                                this.classList.remove('speaking');
+                            }, 3000);
+                        }
+                    });
+                });
+                
+                // Main voice button
+                const mainVoiceBtn = document.getElementById('mainVoiceBtn');
+                if (mainVoiceBtn) {
+                    mainVoiceBtn.addEventListener('click', function() {
+                        const introText = "Welcome to Love Advice: Third Party vs. Ex. This interactive platform provides guidance for navigating complex relationship situations. Click on any red flag scenario to explore advice, and use the voice buttons to listen to the content.";
+                        speak(introText);
+                    });
+                }
+            }
+        }
+        
+        // Text to speech function
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+        
+        // Initialize choice buttons
+        function initChoiceButtons() {
+            const choiceButtons = document.querySelectorAll('.choice-btn');
+            
+            choiceButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const answer = this.getAttribute('data-answer');
+                    const card = this.closest('.advice-card');
+                    const explanation = card.querySelector('.explanation');
+                    const choice = explanation.getAttribute('data-choice');
+                    
+                    // Remove active class from all buttons in this card
+                    card.querySelectorAll('.choice-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Show explanation if correct answer is selected
+                    if (answer === choice) {
+                        explanation.classList.add('show');
+                        
+                        // Speak the explanation
+                        const explanationText = explanation.querySelector('p').textContent;
+                        speak(explanationText);
+                    } else {
+                        explanation.classList.remove('show');
+                    }
+                });
+            });
+        }
+        
+        // Initialize scroll to top button
+        function initScrollToTop() {
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            scrollToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+        
+        // Initialize all functions when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            initVoiceSynthesis();
+            initChoiceButtons();
+            initScrollToTop();
+        });
+    </script>
+</body>
+</html>
